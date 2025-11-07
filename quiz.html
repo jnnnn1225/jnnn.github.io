@@ -1,0 +1,123 @@
+<main class="quiz-page" aria-labelledby="quizTitle">
+  <section class="quiz-section">
+    <h2 id="quizTitle">Python 基礎測驗</h2>
+
+    <form id="quizForm" novalidate>
+      <fieldset class="quiz-question">
+        <legend>1. 下列何者為正確的變數命名？</legend>
+
+        <label>
+          <input type="radio" name="q1" value="my_var" required>
+          my_var
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="2myVar">
+          2myVar
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="my-Var">
+          my-Var
+        </label>
+      </fieldset>
+
+      <div id="feedback" role="status" aria-live="polite" style="margin-bottom:12px;"></div>
+
+      <button class="btn btn-primary" type="submit">提交答案</button>
+      <button id="retryBtn" class="btn" type="button" style="display:none;margin-left:8px;">再試一次</button>
+    </form>
+  </section>
+</main>
+
+<script>
+(function(){
+  const form = document.getElementById('quizForm');
+  const feedback = document.getElementById('feedback');
+  const retryBtn = document.getElementById('retryBtn');
+  const CORRECT = 'my_var';
+  const STORAGE_KEY = 'quiz_attempts_q1';
+
+  // 讀取並顯示嘗試次數（非必需）
+  function addAttempt(wasCorrect){
+    try {
+      const prev = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {tries:0, correct:0};
+      prev.tries += 1;
+      if (wasCorrect) prev.correct += 1;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prev));
+    } catch (e) { /* ignore storage errors */ }
+  }
+
+  function setDisabled(disabled){
+    Array.from(form.querySelectorAll('input')).forEach(i => i.disabled = disabled);
+  }
+
+  function showFeedback(isCorrect){
+    if (isCorrect) {
+      feedback.innerHTML = '<strong>✅ 恭喜！答案正確。</strong>';
+      feedback.style.color = '#0a7d2a';
+    } else {
+      feedback.innerHTML = '<strong>❌ 答錯了，再試一次或檢視提示。</strong>';
+      feedback.style.color = '#b00020';
+    }
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const ans = data.get('q1');
+
+    // 如果未選任何選項（應被 required 擋住，但多一層保險）
+    if (!ans) {
+      feedback.textContent = '請先選擇一個選項。';
+      feedback.style.color = '#b45b00';
+      return;
+    }
+
+    const isCorrect = ans === CORRECT;
+    showFeedback(isCorrect);
+    addAttempt(isCorrect);
+
+    // 禁用選項與提交，顯示「再試一次」按鈕
+    setDisabled(true);
+    form.querySelector('button[type="submit"]').disabled = true;
+    retryBtn.style.display = 'inline-block';
+
+    // 如果需要，也可以用 alert（保留但不強迫）
+    // if (isCorrect) alert('✅ 恭喜！答案正確');
+    // else alert('❌ 答錯了，再試一次');
+  });
+
+  retryBtn.addEventListener('click', () => {
+    // 重設表單狀態，允許再次作答
+    form.reset();
+    feedback.textContent = '';
+    form.querySelector('button[type="submit"]').disabled = false;
+    retryBtn.style.display = 'none';
+    setDisabled(false);
+    // 把 focus 回到第一個選項，提升可及性
+    const firstInput = form.querySelector('input[name="q1"]');
+    if (firstInput) firstInput.focus();
+  });
+})();
+</script>
+const quizData = {
+  python:[
+    {q:'下列何者為正確變數？', options:['my_var','2myVar','my-Var'], correct:'my_var'}
+  ],
+  js:[
+    {q:'JS 註解符號？', options:['//','#','/* */'], correct:'//'}
+  ]
+};
+
+function renderQuiz(courseId){
+  const form = document.getElementById('quizForm');
+  const data = quizData[courseId] || [];
+  form.innerHTML = data.map((item,i)=>`
+    <fieldset>
+      <legend>${i+1}. ${item.q}</legend>
+      ${item.options.map(o=>`<label><input type="radio" name="q${i}" value="${o}" required>${o}</label>`).join('')}
+    </fieldset>`).join('')+ '<button type="submit" class="btn btn-primary">提交</button>';
+}
+
+

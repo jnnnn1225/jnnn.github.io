@@ -1,0 +1,33 @@
+<main class="course-page" aria-labelledby="courseTitle">
+  <section class="course-intro">
+    <h2 id="courseTitle">Python 入門</h2>
+    <p class="course-desc">
+      從零開始學程式，6 小時快速上手。
+    </p>
+  </section>
+
+  <section class="course-outline">
+    <h3>課程大綱</h3>
+    <ol class="outline-list">
+      <li>環境安裝與 Hello World</li>
+      <li>變數與資料型態</li>
+      <li>流程控制</li>
+      <li>函式與模組</li>
+    </ol>
+  </section>
+
+  <section class="course-action">
+    <button class="btn btn-primary" type="button">開始上課</button>
+  </section>
+</main>
+const params = new URLSearchParams(location.search);
+const courseId = params.get('course');
+const course = DB.courses.find(c=>c.id===courseId);
+
+if(course){
+  document.querySelector('#courseName').textContent = course.name;
+  document.querySelector('#courseHours').textContent = `${course.hours} 小時`;
+  document.querySelector('#courseLevel').textContent = course.level;
+  document.querySelector('#courseProgress').value = DB.progress[courseId] || 0;
+}
+

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPlatform 登入</title>
+
+  <!-- ✅ 基本樣式與 PWA -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#007bff" />
+
+  <!-- ✅ 網站導覽與共用邏輯 -->
+  <script src="nav.js" defer></script>
+</head>
+
+<body>
+  <main class="hero" aria-labelledby="loginTitle">
+    <h1 id="loginTitle">隨時隨地，開啟學習</h1>
+    <p class="subtitle">加入超過 10 萬名學員的線上教育平台</p>
+
+    <form id="loginForm" novalidate>
+      <label>
+        帳號
+        <input id="username" name="username" type="text" placeholder="輸入帳號" required autocomplete="username" />
+      </label>
+      <label>
+        密碼
+        <input id="password" name="password" type="password" placeholder="輸入密碼" required autocomplete="current-password" />
+      </label>
+      <button type="submit" class="btn btn-primary">登入</button>
+    </form>
+  </main>
+
+  <footer>
+    © <span id="year"></span> EduPlatform
+  </footer>
+
+  <script>
+    // === 登入邏輯 ===
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!username || !password) {
+        alert('請輸入帳號與密碼');
+        return;
+      }
+
+      // 模擬登入（實際應呼叫 API）
+      localStorage.setItem('uid', username || 'demo');
+      location.href = 'home.html';
+    });
+
+    // === 動態年份 ===
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // === 註冊 Service Worker ===
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+const coursesContainer = document.querySelector('.cards');
+coursesContainer.innerHTML = DB.courses.map(c => `
+  <div class="card">
+    <img src="https://source.unsplash.com/600x400?${c.id}" alt="${c.name}">
+    <h3>${c.name}</h3>
+    <p>${c.hours} 小時・${c.level}</p>
+    <a href="course-detail.html?course=${c.id}" class="btn">立即選課</a>
+  </div>
+`).join('');
+

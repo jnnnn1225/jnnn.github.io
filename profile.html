@@ -1,0 +1,26 @@
+<main class="profile-page" aria-labelledby="profileTitle">
+  <section class="profile-section">
+    <h2 id="profileTitle">會員中心</h2>
+    <form id="profileForm" novalidate>
+      <div class="form-group">
+        <label for="nickname">暱稱</label>
+        <input id="nickname" name="nickname" type="text" value="學員 A" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="a@example.com" required>
+      </div>
+
+      <button class="btn btn-primary" type="submit">儲存</button>
+    </form>
+  </section>
+</main>
+
+<script>
+document.getElementById('profileForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('資料已儲存 ✅');
+});
+</script>
+
